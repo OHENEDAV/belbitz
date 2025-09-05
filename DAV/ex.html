@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belbitz-Products</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png">
+
+ <style>
+@keyframes slideInFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slide.active img {
+  animation: slideInFromTop 1s cubic-bezier(0.4, 0.7, 0.2, 1.1) 0.2s both;
+}
+
+
+.product-info {
+  animation: infoSlideInFromTop 1s cubic-bezier(0.4, 0.7, 0.2, 1.1) 0.2s both;
+}
+
+@keyframes infoSlideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.product-info {
+  animation: infoSlideInFromLeft 1s cubic-bezier(0.4, 0.7, 0.2, 1.1) 0.2s both;
+}
+
+@keyframes arrowSlideInFromBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arrow-navigation {
+  animation: arrowSlideInFromBottom 1s cubic-bezier(0.4, 0.7, 0.2, 1.1) 0.5s both;
+}
+
+body {
+  font-family: sans-serif;
+  transition: background-color 0.5s ease;
+  margin: 0;
+  min-height: 100vh;
+  padding-top: 64px;
+  /* Add padding to prevent content from being hidden under navbar */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.carousel-container {
+  position: relative;
+  width: 95%;
+  max-width: 1200px;
+  height: 400px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-content {
+  margin-top: -100px;
+  margin-right: -150px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+}
+
+.product-info-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 480px;
+  flex: 0 0 480px;
+  margin-right: 40px;
+}
+
+.product-info {
+  text-align: left;
+  z-index: 2;
+  position: relative;
+  width: 100%;
+}
+
+.product-info.black-text {
+  color: #222;
+}
+
+.product-info.white-text {
+  color: #fff;
+}
+
+
+.product-title{
+  font-size: 50px;
+  text-align: left;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.product-description{
+  font-size: 20px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.carousel-slides {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+  width: 60%;
+  margin-right: 0;
+  right: 0;
+  top: 0;
+}
+
+.slide {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide.next {
+  transform: translateY(-100%);
+}
+
+.slide.prev {
+  transform: translateY(100%);
+}
+
+.slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.arrow-navigation {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 24px;
+  margin-left: 130px;
+  position: relative;
+  z-index: 2;
+  gap: 20px;
+}
+
+.arrow-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid #3f3f3f;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.arrow-btn.white-border {
+  border-color: #ffffff;
+}
+
+.arrow-btn:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: scale(1.1);
+}
+
+.arrow-icon {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(0);
+  transition: filter 0.3s ease;
+}
+
+.arrow-icon.white-icon {
+  filter: brightness(0) invert(1);
+}
+
+.arrow-btn:hover .arrow-icon {
+  filter: brightness(0) invert(0);
+}
+.product-info {
+  transition: color 0.4s cubic-bezier(0.4, 0.7, 0.2, 1.1);
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.product-info.transitioning {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.product-info.visible {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.product-info.black-text {
+  color: #222;
+}
+
+.product-info.white-text {
+  color: #fff;
+}
+
+
+@keyframes navbar-appear {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar {
+  animation: navbar-appear 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+
+.navbar {
+  width: 100%;
+  background: transparent;
+  padding: 0 60px;
+  box-sizing: border-box;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  box-shadow: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.navbar-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-logo {
+  height: 60px;
+  width: 50px;
+  object-fit: contain;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d6a5e;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.navbar-brand-accent {
+  color: #6fcf97;
+  font-weight: 600;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding-right: 30px;
+}
+
+.navbar-links li a {
+  text-decoration: none;
+  color: #2d6a5e;
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  transition: color 0.2s;
+}
+
+.navbar-links li a:hover {
+  color: #219080;
+}
+
+/* Make navbar links white when .white-links is present */
+.navbar-links.white-links a {
+  color: #fff !important;
+}
+
+</style>
+
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+        <div class="navbar-left">
+            <img src="assets/logo.png" alt="Logo" class="navbar-logo">
+            <span class="navbar-brand">bel<span class="navbar-brand-accent">bitz</span></span>
+        </div>
+        <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="ex.html">Products</a></li>
+            <li><a href="contact.html">About Us & Contact Us</a></li>
+        </ul>
+    </div>
+</nav>
+  
+
+  
+  <div class="carousel-container">
+    <div class="carousel-content">
+      <div class="product-info-block">
+        <div class="product-info">
+          <p class="product-title">Cassava Powder</p>
+          <p class="product-description">
+            Pure, natural cassava powder made from the finest Ghanaian cassava roots. 
+            Rich in fiber and essential nutrients, perfect for traditional African dishes 
+            and modern cooking. 100% natural with no additives or preservatives.
+          </p>
+        </div>
+        <div class="arrow-navigation">
+          <button class="arrow-btn left-arrow">
+              <img src="assets/left arrow.svg" alt="Previous" class="arrow-icon">
+          </button>
+          <button class="arrow-btn right-arrow">
+              <img src="assets/right arrow.svg" alt="Next" class="arrow-icon">
+          </button>
+        </div>
+      </div>
+      <div class="carousel-slides">
+        <div class="slide" data-bg-color="#f9f7fc">
+          <img src="assets/cassava.png" alt="Image 1">
+        </div>
+        <div class="slide" data-bg-color="#c22f20">
+          <img src="assets/palm-oil.png" alt="Image 2">
+        </div>
+        <div class="slide" data-bg-color="#f7fbfd">
+          <img src="assets/coconut-oil.png" alt="Image 3">
+        </div>
+        <div class="slide" data-bg-color="#f9d489">
+          <img src="assets/peanut-butter.png" alt="Image 4">
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+const productData = [
+  {
+    title: "Cassava Powder",
+    description: "Pure, natural cassava powder made from the finest Ghanaian cassava roots. Rich in fiber and essential nutrients, perfect for traditional African dishes and modern cooking. 100% natural with no additives or preservatives."
+  },
+  {
+    title: "Palm Oil (Zomi)",
+    description: "Traditional palm oil known as Zomi, rich in vitamin E and antioxidants. Used in traditional African cooking for its distinctive flavor and nutritional benefits. 100% natural and unrefined."
+  },
+  {
+    title: "Coconut Oil",
+    description: "Premium virgin coconut oil extracted from fresh coconuts. Rich in healthy fats and antioxidants, perfect for cooking, skincare, and natural remedies. Cold-pressed to preserve all natural benefits."
+  },
+  {
+    title: "Peanut Butter",
+    description: "Creamy, natural peanut butter made from roasted Ghanaian peanuts. No added oils, sugars, or preservatives. Rich in protein and healthy fats, perfect for sandwiches and cooking."
+  }
+];
+
+document.addEventListener('DOMContentLoaded', function() {
+  const slides = document.querySelectorAll('.slide');
+  const prevBtn = document.querySelector('.arrow-btn.left-arrow');
+  const nextBtn = document.querySelector('.arrow-btn.right-arrow');
+  const body = document.body;
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+
+  function updateProductInfo(index) {
+    const titleElem = document.querySelector('.product-title');
+    const descElem = document.querySelector('.product-description');
+    const infoElem = document.querySelector('.product-info');
+    
+    console.log('Updating product info to index:', index);
+    
+    if (titleElem && descElem && productData[index]) {
+      // Force reflow to ensure transition works
+      infoElem.offsetHeight;
+      
+      console.log('Starting transition out');
+      // Start transition out
+      infoElem.classList.remove('visible');
+      infoElem.classList.add('transitioning');
+      
+      setTimeout(() => {
+        console.log('Updating content and transitioning in');
+        // Update content
+        titleElem.textContent = productData[index].title;
+        descElem.textContent = productData[index].description;
+        
+        // Set color class
+        infoElem.classList.remove('black-text', 'white-text');
+        if (index === 0 || index === 2) {
+          infoElem.classList.add('black-text');
+          console.log('Setting black text');
+        } else {
+          infoElem.classList.add('white-text');
+          console.log('Setting white text');
+        }
+        
+        // Transition in
+        infoElem.classList.remove('transitioning');
+        infoElem.classList.add('visible');
+        console.log('Transition complete');
+      }, 300);
+    }
+  }
+
+  // Initialize carousel
+  function initCarousel() {
+    slides.forEach((slide, index) => {
+      if (index === 0) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.add('next');
+      }
+    });
+    // Set initial background color
+    if (totalSlides > 0) {
+      body.style.backgroundColor = slides[0].dataset.bgColor;
+    }
+    
+    // Set initial product info state
+    const infoElem = document.querySelector('.product-info');
+    infoElem.classList.add('visible', 'black-text');
+    updateProductInfo(0);
+    
+    // Set initial arrow button border and icon state
+    const arrowBtns = document.querySelectorAll('.arrow-btn');
+    const arrowIcons = document.querySelectorAll('.arrow-icon');
+    
+    arrowBtns.forEach(btn => {
+      btn.classList.remove('white-border');
+    });
+    
+    arrowIcons.forEach(icon => {
+      icon.classList.remove('white-icon');
+    });
+  }
+
+  function updateCarousel(direction) {
+    const currentSlide = slides[currentIndex];
+    let newIndex;
+    if (direction === 'next') {
+      newIndex = (currentIndex + 1) % totalSlides;
+    } else {
+      newIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    }
+    const nextSlide = slides[newIndex];
+    if (direction === 'next') {
+      nextSlide.classList.remove('next');
+      nextSlide.classList.add('prev');
+    } else {
+      nextSlide.classList.remove('prev');
+      nextSlide.classList.add('next');
+    }
+    void nextSlide.offsetWidth;
+    currentSlide.classList.remove('active');
+    if (direction === 'next') {
+      currentSlide.classList.add('prev');
+    } else {
+      currentSlide.classList.add('next');
+    }
+    nextSlide.classList.remove('prev', 'next');
+    nextSlide.classList.add('active');
+    body.style.backgroundColor = nextSlide.dataset.bgColor;
+    currentIndex = newIndex;
+    updateProductInfo(newIndex);
+    
+    // Update arrow button borders and icons based on current product
+    const arrowBtns = document.querySelectorAll('.arrow-btn');
+    const arrowIcons = document.querySelectorAll('.arrow-icon');
+    
+    arrowBtns.forEach(btn => {
+      btn.classList.remove('white-border');
+    });
+    
+    arrowIcons.forEach(icon => {
+      icon.classList.remove('white-icon');
+    });
+    
+    // Add white border and white icons for palm oil (index 1) and peanut butter (index 3)
+    if (newIndex === 1 || newIndex === 3) {
+      arrowBtns.forEach(btn => {
+        btn.classList.add('white-border');
+      });
+      arrowIcons.forEach(icon => {
+        icon.classList.add('white-icon');
+      });
+    }
+
+    // Toggle white navbar links for palm-oil (index 1)
+    const navbarLinks = document.querySelector('.navbar-links');
+    if (newIndex === 1) {
+      navbarLinks.classList.add('white-links');
+    } else {
+      navbarLinks.classList.remove('white-links');
+    }
+  }
+  function nextSlideFn() {
+    updateCarousel('next');
+  }
+  function prevSlideFn() {
+    updateCarousel('prev');
+  }
+  // Initialize
+  initCarousel();
+  // Event listeners for new buttons
+  nextBtn.addEventListener('click', nextSlideFn);
+  prevBtn.addEventListener('click', prevSlideFn);
+});
+</script>
+</body>
+</html>
